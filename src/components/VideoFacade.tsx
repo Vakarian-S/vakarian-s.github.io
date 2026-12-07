@@ -6,6 +6,7 @@ import { getYouTubeId } from "@/lib/youtube";
 
 type VideoFacadeProps = {
     videoSrc?: string;
+    poster?: string; // custom thumbnail, used instead of YouTube's
     title: string;
     tone?: "dark" | "light";
     className?: string;
@@ -59,8 +60,10 @@ function Placeholder(props: { tone: "dark" | "light"; className: string }) {
 }
 
 export default function VideoFacade(props: VideoFacadeProps) {
-    const { videoSrc, title, tone = "dark", className = "" } = props;
+    const { videoSrc, poster, title, tone = "dark", className = "" } = props;
     const [playing, setPlaying] = React.useState(false);
+    // YouTube only makes the large thumbnail for some videos, so fall back to the small one
+    const [thumb, setThumb] = React.useState<"maxresdefault" | "hqdefault">("maxresdefault");
     const id = videoSrc ? getYouTubeId(videoSrc) : null;
 
     if (!videoSrc) {
@@ -98,14 +101,20 @@ export default function VideoFacade(props: VideoFacadeProps) {
             className={`group/play relative block w-full aspect-video overflow-hidden ${className}`}
         >
             <Image
-                src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+                src={poster ?? `https://i.ytimg.com/vi/${id}/${thumb}.jpg`}
                 alt=""
                 fill
                 unoptimized
                 loading="lazy"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                onError={() => setThumb("hqdefault")}
+                onLoad={(e) => {
+                    // A missing large thumbnail comes back as a 120px placeholder, not an error
+                    if (!poster && e.currentTarget.naturalWidth <= 120) setThumb("hqdefault");
+                }}
                 className="object-cover transition-transform duration-250 ease-out-quint motion-safe:group-hover:scale-103"
             />
-            <span className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
+            {poster ? null : <span className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />}
             <span className="absolute inset-0 flex items-center justify-center">
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy-950/80 transition-[background-color,transform] duration-160 ease-out-quint group-hover:bg-brand-500 motion-safe:group-active/play:scale-95">
                     <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-white">

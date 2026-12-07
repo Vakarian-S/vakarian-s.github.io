@@ -11,6 +11,7 @@ export type Project = {
     skills: string[];
     githubUrl: string;
     videoSrc?: string;
+    poster?: string;
     externalLink?: ExternalLink;
     highlight?: string;
     status?: string;
@@ -32,6 +33,7 @@ export const Projects: Project[] = [
         skills: ["C++20", "Vulkan", "ECS", "Networking", "Physics", "SDL3"],
         githubUrl: "https://github.com/Vakarian-S/2026_GameEngines5",
         videoSrc: "https://www.youtube.com/embed/5NmnNWHyu_U",
+        poster: "/engine-title-card.png",
         status: "In active development",
     },
     {

@@ -127,6 +127,7 @@ export default function FeaturedProject(props: FeaturedProjectProps) {
                             <div className={'overflow-hidden rounded shadow-2xl'}>
                                 <VideoFacade
                                     videoSrc={project.videoSrc}
+                                    poster={project.poster}
                                     title={project.title}
                                     tone={tone}
                                 />

@@ -53,6 +53,7 @@ export default function ProjectsPage() {
                                 githubLink={project.githubUrl}
                                 detailHref={`/projects/${project.slug}`}
                                 videoSrc={project.videoSrc}
+                                poster={project.poster}
                                 chips={project.skills}
                                 accent={index === 0}
                             />

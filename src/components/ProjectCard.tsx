@@ -20,6 +20,7 @@ type ProjectCardProps = {
     githubLink: string;
     detailHref: string; // example: `/projects/midstone`
     videoSrc?: string;
+    poster?: string;
     chips?: string[];
     accent?: boolean;
 };
@@ -42,7 +43,7 @@ export default function ProjectCard(props: ProjectCardProps) {
                 overflow: "hidden",
             }}
         >
-            <VideoFacade videoSrc={props.videoSrc} title={props.title} tone="light" />
+            <VideoFacade videoSrc={props.videoSrc} poster={props.poster} title={props.title} tone="light" />
 
             <CardContent sx={{flexGrow: 1}}>
                 <Typography variant="h5" color="primary.dark" gutterBottom>
