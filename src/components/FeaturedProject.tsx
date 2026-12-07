@@ -14,7 +14,6 @@ import CornerFrame from "@/components/CornerFrame";
 type FeaturedProjectProps = {
     project: Project;
     tone?: "dark" | "light";
-    tag?: string;
 };
 
 type CalloutProps = {
@@ -37,7 +36,7 @@ function Callout(props: CalloutProps) {
 }
 
 export default function FeaturedProject(props: FeaturedProjectProps) {
-    const {project, tone = "dark", tag} = props;
+    const {project, tone = "dark"} = props;
     const dark = tone === "dark";
 
     return (
@@ -59,15 +58,6 @@ export default function FeaturedProject(props: FeaturedProjectProps) {
             >
                 <div className={`flex flex-col gap-10 ${dark ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
                     <Reveal delay={0} className={`flex-5 flex flex-col gap-5 ${dark ? 'text-white' : 'text-brand-900'}`}>
-                        <div className={'flex items-center gap-2.5 uppercase text-xs font-medium tracking-[0.08333em]'}>
-                            <span className={dark ? 'opacity-80' : 'text-brand-500'}>Featured Project</span>
-                            {tag ? (
-                                <>
-                                    <span aria-hidden="true" className={`size-1 rounded-full ${dark ? 'bg-gold-300' : 'bg-gold-600'}`}/>
-                                    <span className={dark ? 'text-gold-300' : 'text-gold-600'}>{tag}</span>
-                                </>
-                            ) : null}
-                        </div>
                         <h3 className={'text-[32px] sm:text-[40px] lg:text-5xl font-light leading-[1.2]'}>{project.title}</h3>
                         {project.highlight ? (
                             <Callout
@@ -121,20 +111,15 @@ export default function FeaturedProject(props: FeaturedProjectProps) {
                             </Button>
                         </div>
                         {project.externalLink ? (
-                            <div className={`flex items-center gap-4 pt-4 border-t ${dark ? 'border-[#c4c9e0]/25' : 'border-brand-900/15'}`}>
-                                <span className={`uppercase text-xs font-medium tracking-[0.08333em] whitespace-nowrap ${dark ? 'text-[#c4c9e0]/80' : 'text-brand-500'}`}>
-                                    Also Available
-                                </span>
-                                <a
-                                    href={project.externalLink.url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className={`inline-flex items-center gap-1.5 min-h-11 lg:min-h-0 font-medium underline underline-offset-4 ${dark ? 'decoration-white/40 hover:decoration-white' : 'decoration-brand-500/50 hover:decoration-brand-900'}`}
-                                >
-                                    {project.externalLink.label}
-                                    <ArrowOutwardIcon fontSize="small"/>
-                                </a>
-                            </div>
+                            <a
+                                href={project.externalLink.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className={`inline-flex items-center gap-1.5 self-start min-h-11 lg:min-h-0 font-medium underline underline-offset-4 ${dark ? 'decoration-white/40 hover:decoration-white' : 'decoration-brand-500/50 hover:decoration-brand-900'}`}
+                            >
+                                {project.externalLink.label}
+                                <ArrowOutwardIcon fontSize="small"/>
+                            </a>
                         ) : null}
                     </Reveal>
                     <Reveal delay={120} className={'group w-full lg:flex-6 lg:self-center'}>

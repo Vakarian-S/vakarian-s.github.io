@@ -22,16 +22,13 @@ export default function TalkCallout() {
                     </span>
 
                     <div className="flex min-w-0 grow flex-col gap-1">
-                        <span className="uppercase text-xs font-medium tracking-[0.08333em] text-brand-900/70">
-                            Talk
-                        </span>
                         <span className="text-xl font-medium leading-tight text-brand-900 md:text-2xl">
                             {talk.title}
                         </span>
                         <p className="max-w-[62ch] text-brand-900/80">{talk.blurb}</p>
                     </div>
 
-                    <div className="flex shrink-0 flex-col gap-2 md:items-end">
+                    <div className="flex shrink-0 flex-col md:items-end">
                         <Button
                             href={talk.href}
                             target="_blank"
@@ -42,9 +39,6 @@ export default function TalkCallout() {
                         >
                             Open the slides
                         </Button>
-                        <span className="text-center text-xs text-brand-900/70">
-                            Opens in a new tab. Use the arrow keys.
-                        </span>
                     </div>
                 </aside>
             </Reveal>

@@ -58,34 +58,8 @@ export default function Providers(props: { children: React.ReactNode }) {
                     <TopAppBar />
                     {props.children}
                     <footer className="border-t border-brand-900/10 py-8 text-sm text-brand-900/70">
-                        <div className="mx-auto flex max-w-[1536px] flex-col items-center gap-3 px-6 text-center sm:flex-row sm:justify-between sm:text-left">
+                        <div className="mx-auto max-w-[1536px] px-6 text-center sm:text-left">
                             <span>© {year} Sebastian Villarroel</span>
-                            <div className="flex gap-4">
-                                <a
-                                    href="https://www.linkedin.com/in/sebastian-villarroel-2243aa177/"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="hover:text-brand-900"
-                                >
-                                    LinkedIn
-                                </a>
-                                <a
-                                    href="https://github.com/Vakarian-S"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="hover:text-brand-900"
-                                >
-                                    GitHub
-                                </a>
-                                <a
-                                    href="/2026_11_Game_Programming_Resume.pdf"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="hover:text-brand-900"
-                                >
-                                    Resume
-                                </a>
-                            </div>
                         </div>
                     </footer>
                 </Box>

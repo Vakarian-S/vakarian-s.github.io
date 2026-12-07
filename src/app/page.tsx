@@ -16,8 +16,8 @@ export default function HomePage() {
     return (
         <>
             <Hero/>
-            <FeaturedProject project={leadProject} tone="dark" tag="Solo Engine"/>
-            <FeaturedProject project={secondProject} tone="light" tag="Team · Unreal"/>
+            <FeaturedProject project={leadProject} tone="dark"/>
+            <FeaturedProject project={secondProject} tone="light"/>
             <TalkCallout/>
             <Container maxWidth="xl" sx={{pt: 5}}>
                 <Reveal delay={0} className={'flex items-center gap-4'}>
