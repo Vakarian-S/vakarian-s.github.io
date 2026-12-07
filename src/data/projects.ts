@@ -18,7 +18,6 @@ export type Project = {
 
 export const Projects: Project[] = [
     {
-        // TODO(Vakarian): real capture
         slug: "custom-engine",
         title: "Custom Game Engine",
         cardBlurb: "A constantly growing C++20 game engine built from scratch, with a hand-written Vulkan renderer, ray-traced shadows, physics and networking.",
@@ -32,6 +31,7 @@ export const Projects: Project[] = [
             "Collision between shapes, audio and a debug UI are next.",
         skills: ["C++20", "Vulkan", "ECS", "Networking", "Physics", "SDL3"],
         githubUrl: "https://github.com/Vakarian-S/2026_GameEngines5",
+        videoSrc: "https://www.youtube.com/embed/5NmnNWHyu_U",
         status: "In active development",
     },
     {
