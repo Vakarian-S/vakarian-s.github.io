@@ -34,17 +34,7 @@ export default function ProjectsPage() {
                             A complete list of my featured work. Open a project to see the full breakdown and links.
                         </Typography>
                     </Box>
-                    <Container
-                        maxWidth="xl"
-                        sx={{
-                            pt: {xs: 4, md: 4},
-                            px: {xs: 0, md: 4},
-                            display: "flex",
-                            flexDirection: {xs: "column", md: "row"},
-                            alignItems: "stretch",
-                            gap: 5,
-                        }}
-                    >
+                    <div className="grid grid-cols-1 gap-10 pt-8 md:grid-cols-2 lg:grid-cols-3">
                         {Projects.map((project, index) => (
                             <ProjectCard
                                 key={`${project?.title}-${index}`}
@@ -55,10 +45,9 @@ export default function ProjectsPage() {
                                 videoSrc={project.videoSrc}
                                 poster={project.poster}
                                 chips={project.skills}
-                                accent={index === 0}
                             />
                         ))}
-                    </Container>
+                    </div>
                 </Stack>
             </Container>
         </Box>

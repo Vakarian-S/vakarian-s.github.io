@@ -32,15 +32,9 @@ export default function Hero() {
                             >
                                 Email me
                             </Button>
-                            <p className="flex items-center gap-3 text-brand-900/80">
-                                <span aria-hidden="true" className="relative flex size-2 shrink-0">
-                                    <span className="absolute inline-flex size-full rounded-full bg-gold-600/60 motion-safe:animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]" />
-                                    <span className="relative inline-flex size-2 rounded-full bg-gold-600" />
-                                </span>
-                                <span>
-                                    <span className="font-medium text-brand-900">{heroContent.availability}</span>{" "}
-                                    {heroContent.invitation}
-                                </span>
+                            <p className="text-brand-900/80">
+                                <span className="font-medium text-brand-900">{heroContent.availability}</span>{" "}
+                                {heroContent.invitation}
                             </p>
                         </div>
                     </div>
