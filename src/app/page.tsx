@@ -38,7 +38,7 @@ export default function HomePage() {
                 }}
             >
                 {otherProjects.map((project, index) => (
-                    <Reveal key={`${project?.title}-${index}`} delay={index * 90} className={'flex flex-1 min-w-[280px]'}>
+                    <Reveal key={`${project?.title}-${index}`} delay={index * 60} delayFromMd className={'flex flex-1 min-w-[280px]'}>
                         <ProjectCard
                             title={project?.title}
                             description={project?.cardBlurb}

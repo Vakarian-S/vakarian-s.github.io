@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-type RevealProps = { children: ReactNode; delay?: number; className?: string };
+// delayFromMd: apply the delay only at 900px and up (the MUI md breakpoint),
+// where the cards sit side by side. When stacked, each card enters alone.
+type RevealProps = { children: ReactNode; delay?: number; delayFromMd?: boolean; className?: string };
 
-export default function Reveal({ children, delay = 0, className = "" }: RevealProps) {
+export default function Reveal({ children, delay = 0, delayFromMd = false, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export default function Reveal({ children, delay = 0, className = "" }: RevealPr
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className}`} style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}>
+    <div ref={ref} className={`reveal ${className}`} style={{ [delayFromMd ? "--reveal-delay-md" : "--reveal-delay"]: `${delay}ms` } as CSSProperties}>
       {children}
     </div>
   );

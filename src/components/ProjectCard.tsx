@@ -32,7 +32,7 @@ export default function ProjectCard(props: ProjectCardProps) {
     return (
         <Card
             elevation={0}
-            className={`group w-full border border-brand-900/10 shadow-sm motion-safe:transition motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:shadow-xl has-focus-visible:-translate-y-1 ${
+            className={`group w-full border border-brand-900/10 shadow-sm motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:ease-out-quint motion-safe:hover:-translate-y-1 hover:shadow-xl has-focus-visible:-translate-y-1 ${
                 props.accent ? "border-t-[3px] border-t-gold-600" : ""
             }`}
             sx={{

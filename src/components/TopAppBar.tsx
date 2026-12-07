@@ -15,7 +15,7 @@ const TopAppBar: FC = () => {
         <AppBar
             position="sticky"
             elevation={0}
-            className={`transition-[background-color,box-shadow] duration-300 ${
+            className={`transition-[background-color,box-shadow] duration-300 ease-out-quint ${
                 scrolled ? 'bg-navy-950/85 backdrop-blur-md shadow-lg' : 'bg-navy-950 shadow-none'
             }`}
         >

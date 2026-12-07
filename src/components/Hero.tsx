@@ -24,19 +24,19 @@ export default function Hero() {
             <Container maxWidth="xl" className="relative py-16 md:py-24">
                 <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-12 lg:gap-16">
                     <div className="flex flex-col gap-4 max-w-3xl md:flex-1">
-                        <span className="motion-safe:animate-fade-up motion-safe:animate-delay-0 uppercase text-xs font-medium tracking-[0.08333em] text-brand-500">
+                        <span className="animate-fade-up motion-safe:animate-delay-0 uppercase text-xs font-medium tracking-[0.08333em] text-brand-500">
                             {heroContent.eyebrow}
                         </span>
-                        <h1 className="motion-safe:animate-fade-up motion-safe:animate-delay-80 text-4xl sm:text-5xl lg:text-6xl font-light text-brand-900 leading-[1.1]">
+                        <h1 className="animate-fade-up motion-safe:animate-delay-80 text-4xl sm:text-5xl lg:text-6xl font-light text-brand-900 leading-[1.1]">
                             {heroContent.name}
                         </h1>
-                        <p className="motion-safe:animate-fade-up motion-safe:animate-delay-160 text-lg text-brand-500">
+                        <p className="animate-fade-up motion-safe:animate-delay-160 text-lg text-brand-500">
                             {heroContent.role}
                         </p>
-                        <p className="motion-safe:animate-fade-up motion-safe:animate-delay-240 max-w-[65ch] text-brand-900/80">
+                        <p className="animate-fade-up motion-safe:animate-delay-240 max-w-[65ch] text-brand-900/80">
                             {heroContent.blurb}
                         </p>
-                        <div className="flex items-start gap-3 text-sm text-brand-900/80 motion-safe:animate-fade-up motion-safe:animate-delay-320">
+                        <div className="flex items-start gap-3 text-sm text-brand-900/80 animate-fade-up motion-safe:animate-delay-320">
                             <span aria-hidden="true" className="relative mt-1.5 flex size-2 shrink-0">
                                 <span className="absolute inline-flex size-full rounded-full bg-gold-600/60 motion-safe:animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]" />
                                 <span className="relative inline-flex size-2 rounded-full bg-gold-600" />
@@ -46,7 +46,7 @@ export default function Hero() {
                                 <span>{heroContent.location}</span>
                             </p>
                         </div>
-                        <div className="motion-safe:animate-fade-up motion-safe:animate-delay-400 flex flex-wrap gap-3 pt-2">
+                        <div className="animate-fade-up motion-safe:animate-delay-400 flex flex-wrap gap-3 pt-2">
                             <Button
                                 href={heroContent.resumeHref}
                                 target="_blank"
@@ -67,7 +67,7 @@ export default function Hero() {
                             </Button>
                         </div>
                     </div>
-                    <div className="group relative order-first md:order-last shrink-0 w-40 md:w-56 lg:w-72 m-2.5 lg:mr-16 motion-safe:animate-fade-up motion-safe:animate-delay-160">
+                    <div className="group relative order-first md:order-last shrink-0 w-40 md:w-56 lg:w-72 m-2.5 lg:mr-16 animate-fade-up motion-safe:animate-delay-160">
                         <CornerFrame tone="light">
                             <div className="relative aspect-[4/5] overflow-hidden rounded bg-brand-100 shadow-2xl">
                                 <Image
