@@ -132,7 +132,7 @@ function EngineDiagram() {
 }
 
 const diagrams: Record<string, { caption: string; render: () => React.ReactNode }> = {
-    "vulkan-ecs-engine": {
+    "custom-engine": {
         caption: "How a frame moves through the engine.",
         render: () => <EngineDiagram/>,
     },

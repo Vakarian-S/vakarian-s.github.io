@@ -18,15 +18,21 @@ export type Project = {
 
 export const Projects: Project[] = [
     {
-        // TODO(Vakarian): real title and capture
-        slug: "vulkan-ecs-engine",
-        title: "Vulkan ECS Engine",
-        cardBlurb: "A C++20 game engine built on an archetype ECS and a hand-written Vulkan 1.3 renderer. It is modular by design, with UI, audio and controller input planned next. It carries its own instruments too: a memory monitor, a profiler and an arena allocator.",
+        // TODO(Vakarian): real capture
+        slug: "custom-engine",
+        title: "Custom Engine",
+        cardBlurb: "A constantly growing C++20 game engine built from scratch, with a hand-written Vulkan renderer, ray-traced shadows, physics and networking.",
         description:
-            "A C++20 game engine built on an archetype ECS and a hand-written Vulkan 1.3 renderer. It is modular by design, with UI, audio and controller input planned next. It carries its own instruments too: a memory monitor, a profiler and an arena allocator.",
-        skills: ["C++20", "Vulkan", "ECS", "SDL3"],
+            "This is the constantly growing custom game engine I'm building in C++20, which started as an ECS and a renderer and has since picked up physics and networking.\n" +
+            "\n" +
+            "Game objects live in an ECS, a layout that packs data together so the engine can process many objects quickly. The graphics run on a hand-written Vulkan renderer with lighting, a skybox and ray-traced shadows.\n" +
+            "\n" +
+            "You can pick up and drag objects with the physics system, and the networking lets players join a server and send input. I also built my own tools to measure and debug the engine, including a memory leak monitor, a profiler and a set of tests.\n" +
+            "\n" +
+            "Collision between shapes, audio and a debug UI are next.",
+        skills: ["C++20", "Vulkan", "ECS", "Networking", "Physics", "SDL3"],
         githubUrl: "https://github.com/Vakarian-S/2026_GameEngines5",
-        status: "In active development — updated regularly",
+        status: "In active development — it keeps growing",
     },
     {
         slug: "free-fall",
