@@ -1,0 +1,46 @@
+/* The pulse animates only opacity, on two separate layers, so the browser never repaints the gem.
+   (An animated drop-shadow filter repainted it on every frame.) */
+.gem {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.facets,
+.glow {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Soft green halo behind the gem */
+.halo {
+  position: absolute;
+  inset: -45% -70%;
+  background: radial-gradient(closest-side, rgba(155, 227, 90, 0.55), rgba(155, 227, 90, 0.2) 55%, transparent);
+  opacity: 0.6;
+}
+
+/* Reduced motion: both layers hold at a steady 60% */
+.glow {
+  opacity: 0.6;
+}
+
+/* Pulse: glow 30% -> 100% -> 30% while the halo swells */
+@media (prefers-reduced-motion: no-preference) {
+  .halo,
+  .glow {
+    will-change: opacity;
+    animation: gempulse 3.4s ease-in-out infinite;
+  }
+}
+
+@keyframes gempulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}

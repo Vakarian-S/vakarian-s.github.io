@@ -1,34 +1,266 @@
-@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
+/* Bronze Necropolis colour tokens: the only colours the new design uses */
+:root {
+  --bronze-light:  #e2c39c;
+  --bronze-bright: #c7a47c;
+  --bronze:        #b08a62;
+  --bronze-line:   #a8835a;
+  --bronze-dark:   #6c533e;
+  --bronze-shadow: #4e3a28;
+  --bronze-deep:   #2e2218;
+
+  --green:       #9be35a;
+  --green-light: #ecffd6;
+  --green-mid:   #6fbf3a;
+  --green-dark:  #2f5a14;
+
+  --emerald-1: #5fd07a;
+  --emerald-2: #3a9e52;
+  --emerald-3: #2a7a42;
+  --emerald-4: #164a2a;
+
+  --violet:       #8a63c9;
+  --violet-light: #c9b2f0;
+  --violet-dark:  #5b3e8a;
+
+  --text-heading: #f1e9d2;
+  --text:         #e4dcc6;
+  --text-muted:   #c9c1ad;
+  --text-small:   #b9c7c2;
+  --text-tag:     #cdb596;
+  --text-faint:   #8a7a66;
+
+  --bg:         #0d0f12;
+  --panel:      #0e0f11;
+  --frame-bg:   #060708;
+  --stone-warm: #0c0906;
+  --outline:    #000000;
+}
+
+/* Map the tokens into Tailwind, so classes and CSS read the same values */
+@theme inline {
+  --color-bronze-light:  var(--bronze-light);
+  --color-bronze-bright: var(--bronze-bright);
+  --color-bronze:        var(--bronze);
+  --color-bronze-line:   var(--bronze-line);
+  --color-bronze-dark:   var(--bronze-dark);
+  --color-bronze-shadow: var(--bronze-shadow);
+  --color-bronze-deep:   var(--bronze-deep);
+
+  --color-green:       var(--green);
+  --color-green-light: var(--green-light);
+  --color-green-mid:   var(--green-mid);
+  --color-green-dark:  var(--green-dark);
+
+  --color-emerald-1: var(--emerald-1);
+  --color-emerald-2: var(--emerald-2);
+  --color-emerald-3: var(--emerald-3);
+  --color-emerald-4: var(--emerald-4);
+
+  --color-violet:       var(--violet);
+  --color-violet-light: var(--violet-light);
+  --color-violet-dark:  var(--violet-dark);
+
+  --color-text-heading: var(--text-heading);
+  --color-text:         var(--text);
+  --color-text-muted:   var(--text-muted);
+  --color-text-small:   var(--text-small);
+  --color-text-tag:     var(--text-tag);
+  --color-text-faint:   var(--text-faint);
+
+  --color-bg:         var(--bg);
+  --color-panel:      var(--panel);
+  --color-frame-bg:   var(--frame-bg);
+  --color-stone-warm: var(--stone-warm);
+  --color-outline:    var(--outline);
+
+  /* next/font sets --font-grenze and --font-barlow on <html> */
+  --font-display: var(--font-grenze), serif;
+  --font-body:    var(--font-barlow), sans-serif;
+}
+
 @theme {
-  --color-brand-50:  #e8e9f2;
-  --color-brand-100: #c4c9e0;
-  --color-brand-500: #5f69a6;
-  --color-brand-900: #212463;
-  --color-navy-800:  #2b3063;
-  --color-navy-950:  #161938;
-  --color-gold-600:  #7d7340; /* 4.8:1 with white text, passes WCAG AA */
-  --color-gold-300:  #d8cc8e; /* gold text on navy, about 7.6:1 on navy-800 */
-  --color-page:      #f8f9fc; /* near-white with a faint navy tint */
+  /* The design's one breakpoint: phone is max-width 760px, so desk starts at 761px */
+  --breakpoint-desk: 761px;
+}
 
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+/* Brick wall: faint green and violet glows, a vignette, a dark shade, then the tiled brick */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% 18%, rgba(155, 227, 90, 0.1), transparent 45%),
+    radial-gradient(ellipse at 10% 80%, rgba(138, 99, 201, 0.1), transparent 50%),
+    radial-gradient(ellipse at 50% 35%, transparent 35%, rgba(0, 0, 0, 0.6) 100%),
+    linear-gradient(rgba(10, 11, 13, 0.8), rgba(10, 11, 13, 0.8)),
+    url("/textures/brick.webp") 0 0 / 512px 512px repeat,
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-barlow), sans-serif;
+}
 
-  --animate-fade-up: fade-up 600ms var(--ease-out-quint) both;
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: none; }
+/* Keyboard focus on every link: a bronze ring */
+a:focus-visible {
+  outline: 2px solid var(--bronze-bright);
+  outline-offset: 3px;
+}
+
+/* Header and footer bar: cracked stone under a warm overlay, bronze borders top and bottom.
+   Layers, top first: violet glow, dark sides, a 1 px split at mid-height, lit top / dark bottom, warm overlay, texture. */
+@utility stone-bar {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(138, 99, 201, 0.34), transparent 55%),
+    linear-gradient(180deg, transparent calc(50% - 1px), rgba(0, 0, 0, 0.8) calc(50% - 1px), rgba(0, 0, 0, 0.8) 50%, rgba(255, 235, 200, 0.07) 50%, rgba(255, 235, 200, 0.07) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 22%, transparent 42%, transparent 58%, rgba(0, 0, 0, 0.35) 78%, rgba(0, 0, 0, 0.82) 100%),
+    linear-gradient(180deg, rgba(255, 235, 200, 0.05) 0%, rgba(255, 235, 200, 0.02) 49%, rgba(0, 0, 0, 0.35) 51%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(rgba(34, 22, 10, 0.5), rgba(20, 13, 6, 0.62)),
+    url("/textures/cracked.webp") 0 0 / 420px 420px repeat,
+    var(--stone-warm);
+  border-style: solid;
+  border-width: 3px 0;
+  border-image: linear-gradient(90deg, var(--bronze-deep), var(--bronze-dark) 22%, var(--bronze) 50%, var(--bronze-dark) 78%, var(--bronze-deep)) 1;
+  box-shadow:
+    inset 0 12px 16px -8px rgba(0, 0, 0, 0.95),
+    inset 0 -12px 16px -8px rgba(0, 0, 0, 0.95),
+    inset 0 4px 5px -2px rgba(0, 0, 0, 0.8),
+    inset 0 -4px 5px -2px rgba(0, 0, 0, 0.8),
+    0 1px 0 #000,
+    0 -1px 0 #000,
+    inset 0 1px 0 #000,
+    inset 0 -1px 0 #000,
+    0 14px 36px rgba(0, 0, 0, 0.85);
+
+  /* Breathing violet glow behind the content */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 110%, rgba(150, 105, 220, 0.5), transparent 55%);
+    opacity: 0.15;
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      animation: breathe 7s ease-in-out infinite;
+    }
   }
 }
 
-/* animate-delay-120 -> animation-delay: 120ms */
-@utility animate-delay-* {
-  animation-delay: calc(--value(integer) * 1ms);
+@keyframes breathe {
+  0%, 100% { opacity: 0.1; }
+  50%      { opacity: 1; }
 }
 
-body {
-  background: var(--color-page);
-  color: var(--color-brand-900);
+/* Scooped (concave) corners. Set the radius with --scoop.
+   Browsers without corner-shape show normal rounded corners instead. */
+@utility scoop {
+  border-radius: var(--scoop, 8px);
+  corner-shape: scoop;
+}
+
+/* 1 px edge plus a 1 px black outline, following the scooped corners. Set the colour with --edge. */
+@utility edge-outline {
+  border: 1px solid var(--edge, var(--bronze-dark));
+  box-shadow: 0 0 0 1px #000;
+}
+
+/* Bronze edge for anything clickable. Put it on the plate inside a .group link:
+   hovering or focusing the link brightens the edge and adds a faint violet glow. */
+@utility bronze-edge {
+  border: 1px solid var(--edge, var(--bronze-dark));
+  box-shadow: 0 0 0 1px #000, var(--edge-glow, 0 0 0 transparent);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+
+  :where(.group):hover &,
+  :where(.group):focus-visible & {
+    --edge: var(--bronze-bright);
+    --edge-glow: 0 0 10px rgba(138, 99, 201, 0.55);
+  }
+}
+
+/* Near-black iron plate, faintly lit from the top */
+@utility iron-plate {
+  background: linear-gradient(180deg, rgba(255, 240, 215, 0.06), rgba(0, 0, 0, 0.45)), #0d0e10;
+}
+
+/* Textured card panel with a warm 1 px border and black outlines inside and out */
+@utility panel {
+  position: relative;
+  background:
+    var(--panel-shade, linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.62))),
+    url("/textures/panel.webp") 0 0 / 384px 384px repeat,
+    var(--panel);
+  border: 1px solid #5c4e40;
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000, inset 0 0 30px rgba(0, 0, 0, 0.7), 0 12px 28px rgba(0, 0, 0, 0.7);
+}
+
+/* Large cards on desktop: stronger left-to-right darkening. Phones keep the small-card shading.
+   It only swaps the shade variable, so it works whatever order the two utilities land in. */
+@utility panel-wide {
+  @media (width >= 761px) {
+    --panel-shade: linear-gradient(90deg, rgba(255, 240, 215, 0.05) 0%, rgba(0, 0, 0, 0.25) 35%, rgba(0, 0, 0, 0.6) 65%, rgba(0, 0, 0, 0.88) 100%);
+  }
+}
+
+/* The large frame around all the work. Full width with no side borders on phones. */
+@utility big-frame {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto 112px;
+  padding-top: 32px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+    url("/textures/panel.webp") 0 0 / 384px 384px repeat,
+    var(--frame-bg);
+  border: 1px solid #000;
+  border-left-width: 0;
+  border-right-width: 0;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.9), 0 0 0 1px #000, 0 30px 90px 24px rgba(0, 0, 0, 0.92);
+
+  @media (width >= 761px) {
+    width: min(1320px, calc(100% - 16px));
+    padding-top: 44px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+  }
+}
+
+/* The bronze line inside the big frame: top and bottom on phones, all four sides on desktop */
+@utility frame-line {
+  position: absolute;
+  inset: 8px 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  border-style: solid;
+  border-width: 2px 0;
+  border-image: linear-gradient(135deg, var(--bronze-deep), var(--bronze-dark) 22%, var(--bronze) 50%, var(--bronze-dark) 78%, var(--bronze-deep)) 1;
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000;
+
+  @media (width >= 761px) {
+    inset: 8px;
+    border-width: 2px;
+  }
+}
+
+/* Video and slides frame: 2 px border from green (top left) to violet (bottom right) */
+@utility video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 18px;
+  overflow: hidden;
+  background: #101316;
+  border: 2px solid;
+  border-image: linear-gradient(135deg, var(--green) 0%, #93a98c 45%, var(--violet) 100%) 1;
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000, 0 0 14px rgba(138, 99, 201, 0.18);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -37,61 +269,29 @@ body {
   }
 }
 
-/* Reduced motion keeps a short opacity fade and drops the movement */
-@keyframes fade-in {
-  from { opacity: 0; }
-}
+/* Scroll reveals. Content hides only when JS runs and motion is allowed;
+   with reduced motion or no JS it simply shows in place. */
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-up {
-    animation: fade-in 200ms ease both;
-  }
-}
-
+/* Cards and titles rise in */
 @utility reveal {
-  transition: opacity 600ms var(--ease-out-quint), transform 600ms var(--ease-out-quint);
-  transition-delay: var(--reveal-delay, 0ms);
-
-  /* Card rows set --reveal-delay-md so the stagger only runs when cards sit side by side */
-  @media (min-width: 56.25rem) {
-    transition-delay: var(--reveal-delay-md, var(--reveal-delay, 0ms));
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    :where(html.js) &:not([data-revealed]) {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: opacity 200ms ease;
-    transition-delay: 0ms;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: var(--reveal-delay, 0ms);
 
     :where(html.js) &:not([data-revealed]) {
       opacity: 0;
+      transform: translateY(14px);
     }
   }
 }
 
-/* Top edge rises left to right; set --diagonal on an ancestor */
-@utility clip-diagonal {
-  clip-path: polygon(0 var(--diagonal), 100% 0, 100% 100%, 0 100%);
-}
+/* Separators draw outward from the centre */
+@utility reveal-draw {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
 
-/* Both edges rise left to right, so the band reads as one slanted ribbon */
-@utility clip-diagonal-both {
-  clip-path: polygon(0 var(--diagonal), 100% 0, 100% calc(100% - var(--diagonal)), 0 100%);
-}
-
-@utility bg-dot-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.11) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
-}
-
-@utility bg-dot-grid-navy {
-  background-image: radial-gradient(rgb(33 36 99 / 0.27) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to right, transparent 10%, black 85%);
+    :where(html.js) &:not([data-revealed]) {
+      transform: scaleX(0);
+    }
+  }
 }

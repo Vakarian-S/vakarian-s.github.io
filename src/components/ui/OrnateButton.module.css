@@ -1,0 +1,76 @@
+/* Copied from the reference page's .ob rules. The class names, the font variable and the outline (now an SVG stroke) changed. */
+.ob {
+  position: relative;
+  display: inline-block;
+  width: 200px;
+  height: 76px;
+  margin: -10px 0;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+/* A drop shadow that follows the silhouette. The SVG draws its own 1 px black outline. */
+.ob svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: filter 0.2s;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.7));
+}
+
+.ob:hover svg,
+.ob:focus-visible svg {
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 10px rgba(155, 227, 90, 0.45));
+}
+
+/* The glow layer sits outside the main SVG, so its shadow never traces the glow circles */
+.ob .obglow.obglow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: none;
+  pointer-events: none;
+}
+
+.obt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 15px/1 var(--font-barlow), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-heading);
+  pointer-events: none;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.ob .obh { opacity: 0; transition: opacity 0.2s; }
+.ob .gl { opacity: 0.18; transition: opacity 0.2s; }
+.ob .obl { opacity: 0.5; transition: opacity 0.2s; }
+.ob .obgem { transition: filter 0.2s; }
+
+.ob:hover .obh,
+.ob:focus-visible .obh,
+.ob:hover .gl,
+.ob:focus-visible .gl,
+.ob:hover .obl,
+.ob:focus-visible .obl {
+  opacity: 1;
+}
+
+.ob:hover .obgem,
+.ob:focus-visible .obgem {
+  filter: brightness(1.3);
+}
+
+.ob:hover .obt,
+.ob:focus-visible .obt {
+  color: #fff;
+  text-shadow: 0 0 12px rgba(155, 227, 90, 0.75);
+}

@@ -1,109 +1,73 @@
-﻿"use client";
-
-import * as React from "react";
-import Link from "next/link";
-import {
-    Button,
-    Card,
-    CardActions,
-    CardContent,
-    Chip,
-    Stack,
-    Typography,
-} from "@mui/material";
-import GitHubIcon from "@mui/icons-material/GitHub";
+﻿import type { Project } from "@/data/projects";
 import VideoFacade from "@/components/VideoFacade";
+import Callout from "@/components/ui/Callout";
+import GrimButton from "@/components/ui/GrimButton";
+import Tags from "@/components/ui/Tags";
+import VideoFrame from "@/components/ui/VideoFrame";
 
 type ProjectCardProps = {
-    title: string;
-    description: string;
-    githubLink: string;
-    detailHref: string; // example: `/projects/midstone`
-    videoSrc?: string;
-    poster?: string;
-    chips?: string[];
+    project: Project;
+    variant?: "large" | "small";
 };
 
-function HasChips(chips: string[] | undefined): chips is string[] {
-    return Array.isArray(chips) && chips.length > 0;
+function Media({ project, size }: { project: Project; size: "large" | "small" }) {
+    return (
+        <VideoFrame>
+            {project.videoSrc ? (
+                <VideoFacade videoSrc={project.videoSrc} poster={project.poster} title={project.title} size={size} />
+            ) : null}
+        </VideoFrame>
+    );
 }
 
-export default function ProjectCard(props: ProjectCardProps) {
+function Buttons({ project }: { project: Project }) {
     return (
-        <Card
-            elevation={0}
-            className="group w-full border border-brand-900/10 shadow-sm motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:ease-out-quint motion-safe:hover:-translate-y-1 hover:shadow-xl has-focus-visible:-translate-y-1"
-            sx={{
-                display: "flex",
-                flexDirection: "column",
-                borderRadius: 3,
-                overflow: "hidden",
-            }}
-        >
-            <VideoFacade videoSrc={props.videoSrc} poster={props.poster} title={props.title} tone="light" />
+        <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-3.5">
+            <GrimButton href={project.githubUrl} small external>GitHub</GrimButton>
+            <GrimButton href={`/projects/${project.slug}`} small>Details</GrimButton>
+            {project.externalLink ? (
+                <GrimButton href={project.externalLink.url} small external>{project.externalLink.label}</GrimButton>
+            ) : null}
+        </div>
+    );
+}
 
-            <CardContent sx={{flexGrow: 1}}>
-                <Typography variant="h5" color="primary.dark" gutterBottom>
-                    {props.title}
-                </Typography>
+// Large: media left, text right on desktop; media on top on phones.
+// Small: media on top, a short blurb and the short tag list.
+export default function ProjectCard({ project, variant = "large" }: ProjectCardProps) {
+    if (variant === "small") {
+        return (
+            <article className="panel h-full">
+                <div className="flex h-full flex-col">
+                    <Media project={project} size="small" />
+                    <div className="flex flex-col gap-2.5 px-[26px] pt-[22px] pb-[26px]">
+                        <h3 className="m-0 font-display text-2xl font-extrabold text-text-heading">{project.title}</h3>
+                        <p className="m-0 text-base leading-normal text-text-muted">{project.cardBlurb}</p>
+                        <Tags items={project.cardSkills ?? project.skills} />
+                        <Buttons project={project} />
+                    </div>
+                </div>
+            </article>
+        );
+    }
 
-                <Typography
-                    color="text.secondary"
-                    sx={{
-                        mb: 2,
-                        display: "-webkit-box",
-                        overflow: "hidden",
-                        WebkitBoxOrient: "vertical",
-                        WebkitLineClamp: 5,
-                    }}
-                >
-                    {props.description}
-                </Typography>
-
-                {HasChips(props.chips) ? (
-                    <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-                        {props.chips.map((chipLabel, chipIndex) => (
-                            <Chip
-                                key={`${chipLabel}-${chipIndex}`}
-                                label={chipLabel}
-                                size="small"
-                                color={chipIndex === 0 ? "secondary" : "primary"}
-                                variant={chipIndex === 0 ? "filled" : "outlined"}
-                            />
-                        ))}
-                    </Stack>
-                ) : null}
-            </CardContent>
-
-            <CardActions
-                disableSpacing
-                className="flex flex-wrap gap-3"
-                sx={{
-                    px: 2,
-                    pb: 2,
-                    pt: 0,
-                }}
-            >
-                <Button
-                    href={props.githubLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    variant="contained"
-                    startIcon={<GitHubIcon />}
-                    className="min-w-40"
-                >
-                    GitHub
-                </Button>
-
-                <Button
-                    component={Link}
-                    href={props.detailHref}
-                    variant="outlined"
-                    className="min-w-40 text-brand-900! border-brand-500!"
-                >
-                    Details
-                </Button>
-            </CardActions>
-        </Card>
+    return (
+        <article className="panel panel-wide">
+            <div className="flex flex-wrap items-center">
+                <div className="min-w-0 flex-[1_1_460px]">
+                    <Media project={project} size="large" />
+                </div>
+                <div className="box-border flex min-w-0 flex-[1_1_380px] flex-col justify-center gap-4 p-[clamp(28px,4vw,48px)]">
+                    <h3 className="m-0 font-display text-[clamp(34px,3.6vw,48px)] leading-[1.05] font-extrabold text-text-heading">
+                        {project.title}
+                    </h3>
+                    {project.status ? <Callout text={project.status} tone="status" /> : null}
+                    {project.highlight ? <Callout text={project.highlight} tone="award" /> : null}
+                    <p className="m-0 text-lg leading-normal text-text-muted">{project.cardBlurb}</p>
+                    <Tags items={project.skills} />
+                    <Buttons project={project} />
+                </div>
+            </div>
+        </article>
     );
 }

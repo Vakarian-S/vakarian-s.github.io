@@ -16,8 +16,8 @@ function ColumnRow(props: ColumnRowProps) {
 
     return (
         <>
-            <text x={labelX} y={y + 15} textAnchor="end" fontSize="11" fill="#212463">{label}</text>
-            <rect x={x} y={y} width={width} height="22" rx="3" fill="#5f69a6"/>
+            <text x={labelX} y={y + 15} textAnchor="end" fontSize="11" fill="#c9c1ad">{label}</text>
+            <rect x={x} y={y} width={width} height="22" rx="3" fill="#5b3e8a"/>
             {[1, 2, 3, 4, 5].map((index) => (
                 <line
                     key={index}
@@ -36,8 +36,8 @@ function ColumnRow(props: ColumnRowProps) {
 function PhaseBox(props: { label: string; x: number }) {
     return (
         <>
-            <rect x={props.x} y="30" width="190" height="52" rx="6" fill="#212463"/>
-            <text x={props.x + 95} y="60" textAnchor="middle" fontSize="14" fontWeight="500" fill="#ffffff">
+            <rect x={props.x} y="30" width="190" height="52" rx="6" fill="#1b1f25" stroke="#6c533e"/>
+            <text x={props.x + 95} y="60" textAnchor="middle" fontSize="14" fontWeight="500" fill="#f1e9d2">
                 {props.label}
             </text>
         </>
@@ -66,7 +66,7 @@ function EngineDiagram() {
                 </marker>
             </defs>
 
-            <g fontSize="11" fill="#7d7340" letterSpacing="0.08em">
+            <g fontSize="11" fill="#e2c39c" letterSpacing="0.08em">
                 <text x="40" y="18">EVERY FRAME</text>
                 <text x="700" y="488" textAnchor="middle">DATA CROSSES &#8212; TYPES DO NOT</text>
             </g>
@@ -75,7 +75,7 @@ function EngineDiagram() {
             <PhaseBox label="Update" x={250}/>
             <PhaseBox label="Extract" x={460}/>
 
-            <g stroke="#5f69a6" strokeWidth="1.2" fill="none" markerEnd="url(#diagram-arrow)">
+            <g stroke="#a8835a" strokeWidth="1.2" fill="none" markerEnd="url(#diagram-arrow)">
                 <line x1="232" y1="56" x2="246" y2="56"/>
                 <line x1="442" y1="56" x2="456" y2="56"/>
                 <line x1="135" y1="84" x2="135" y2="134"/>
@@ -86,41 +86,41 @@ function EngineDiagram() {
                 <line x1="654" y1="245" x2="734" y2="245"/>
             </g>
 
-            <rect x="40" y="140" width="610" height="210" rx="10" fill="#ffffff" stroke="#212463" strokeOpacity="0.15"/>
-            <text x="64" y="174" fontSize="16" fontWeight="500" fill="#212463">World</text>
-            <text x="64" y="194" fontSize="11" fill="#5f69a6">archetypes &#8212; one packed column per component</text>
+            <rect x="40" y="140" width="610" height="210" rx="10" fill="#0b0c0e" fillOpacity="0.6" stroke="#6c533e"/>
+            <text x="64" y="174" fontSize="16" fontWeight="500" fill="#f1e9d2">World</text>
+            <text x="64" y="194" fontSize="11" fill="#b9c7c2">archetypes &#8212; one packed column per component</text>
 
-            <rect x="64" y="210" width="270" height="120" rx="8" fill="#e8e9f2"/>
-            <text x="76" y="230" fontSize="11" fill="#5f69a6">Archetype A</text>
+            <rect x="64" y="210" width="270" height="120" rx="8" fill="#161a1f"/>
+            <text x="76" y="230" fontSize="11" fill="#b9c7c2">Archetype A</text>
             <ColumnRow label="Transform" labelX={150} x={158} y={254} width={168}/>
             <ColumnRow label="Renderable" labelX={150} x={158} y={286} width={168}/>
 
-            <rect x="356" y="210" width="270" height="120" rx="8" fill="#e8e9f2"/>
-            <text x="368" y="230" fontSize="11" fill="#5f69a6">Archetype B</text>
+            <rect x="356" y="210" width="270" height="120" rx="8" fill="#161a1f"/>
+            <text x="368" y="230" fontSize="11" fill="#b9c7c2">Archetype B</text>
             <ColumnRow label="Transform" labelX={442} x={450} y={242} width={162}/>
             <ColumnRow label="Renderable" labelX={442} x={450} y={270} width={162}/>
             <ColumnRow label="Velocity" labelX={442} x={450} y={298} width={162}/>
 
-            <line x1="130" y1="396" x2="130" y2="354" stroke="#5f69a6" strokeWidth="1" strokeDasharray="4 4"/>
-            <rect x="40" y="400" width="180" height="60" rx="8" fill="#ffffff" stroke="#212463" strokeOpacity="0.15"/>
-            <text x="60" y="425" fontSize="14" fontWeight="500" fill="#212463">Arena</text>
-            <text x="60" y="445" fontSize="11" fill="#5f69a6">one block of memory</text>
+            <line x1="130" y1="396" x2="130" y2="354" stroke="#a8835a" strokeWidth="1" strokeDasharray="4 4"/>
+            <rect x="40" y="400" width="180" height="60" rx="8" fill="#0b0c0e" fillOpacity="0.6" stroke="#6c533e"/>
+            <text x="60" y="425" fontSize="14" fontWeight="500" fill="#f1e9d2">Arena</text>
+            <text x="60" y="445" fontSize="11" fill="#b9c7c2">one block of memory</text>
 
-            <text x="302" y="378" textAnchor="end" fontSize="11" fill="#5f69a6">queued</text>
-            <text x="400" y="378" fontSize="11" fill="#5f69a6">applied at phase ends</text>
+            <text x="302" y="378" textAnchor="end" fontSize="11" fill="#b9c7c2">queued</text>
+            <text x="400" y="378" fontSize="11" fill="#b9c7c2">applied at phase ends</text>
 
-            <rect x="250" y="400" width="200" height="60" rx="8" fill="#ffffff" stroke="#212463" strokeOpacity="0.15"/>
-            <text x="270" y="425" fontSize="14" fontWeight="500" fill="#212463">CommandBuffer</text>
-            <text x="270" y="445" fontSize="11" fill="#5f69a6">structural changes</text>
+            <rect x="250" y="400" width="200" height="60" rx="8" fill="#0b0c0e" fillOpacity="0.6" stroke="#6c533e"/>
+            <text x="270" y="425" fontSize="14" fontWeight="500" fill="#f1e9d2">CommandBuffer</text>
+            <text x="270" y="445" fontSize="11" fill="#b9c7c2">structural changes</text>
 
-            <line x1="700" y1="16" x2="700" y2="466" stroke="#7d7340" strokeWidth="1" strokeDasharray="6 5"/>
+            <line x1="700" y1="16" x2="700" y2="466" stroke="#6c533e" strokeWidth="1" strokeDasharray="6 5"/>
 
-            <rect x="740" y="140" width="200" height="210" rx="10" fill="#2b3063"/>
-            <g fill="#ffffff" fontSize="16" fontWeight="500">
+            <rect x="740" y="140" width="200" height="210" rx="10" fill="#5b3e8a" fillOpacity="0.35" stroke="#8a63c9"/>
+            <g fill="#f1e9d2" fontSize="16" fontWeight="500">
                 <text x="762" y="184">Vulkan 1.3</text>
                 <text x="762" y="206">renderer</text>
             </g>
-            <g fill="#c4c9e0" fontSize="11">
+            <g fill="#c9b2f0" fontSize="11">
                 <text x="762" y="240">written by hand</text>
                 <text x="762" y="260">dynamic rendering</text>
                 <text x="762" y="280">Phong &#183; textures &#183; OBJ</text>

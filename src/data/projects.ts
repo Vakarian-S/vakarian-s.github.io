@@ -9,12 +9,13 @@ export type Project = {
     cardBlurb: string;
     description: string;
     skills: string[];
+    cardSkills?: string[]; // short tag list for the small home cards; falls back to skills
     githubUrl: string;
     videoSrc?: string;
     poster?: string;
     externalLink?: ExternalLink;
-    highlight?: string;
-    status?: string;
+    highlight?: string; // award callout, shown in light bronze
+    status?: string; // status callout, shown in green
 };
 
 export const Projects: Project[] = [
@@ -58,7 +59,7 @@ export const Projects: Project[] = [
     {
         slug: "ecengine",
         title: "ECEngine",
-        cardBlurb: "A 3D game engine built from scratch in C++20 and OpenGL, using an Entity-Component architecture. Its chess demo features multi-light shading, animated firework lights, and collision physics controlled from an ImGui panel.",
+        cardBlurb: "C++20/OpenGL engine with an Entity-Component architecture and a chess demo.",
         description:
             "ECEngine is a small 3D game engine I built in C++20 with SDL3 and OpenGL to learn how game engines work under the hood. It follows an Entity-Component (EC) architecture, similar to the actor and component model in Unity and Unreal. Every object in the scene is an actor made of components, such as transform, mesh, shader, material, physics, and collision. Actors can have parents, so the chess pieces follow the board when it moves.\n" +
             "\n" +
@@ -66,26 +67,29 @@ export const Projects: Project[] = [
             "\n" +
             "I also built a collision system that works like a system in ECS: it loops over every actor with collision and physics components, detects sphere and box overlaps, and bounces pieces with a mass-based response. An ImGui panel lets you switch between four cameras, generate colliders, show their wireframes, and launch pieces into each other. Along the way, I moved the codebase from raw pointers to smart pointers and added debug checks that catch memory leaks.",
         skills: ["C++", "OpenGL", "GLSL", "SDL3", "Entity-Component", "Collision Physics", "ImGui"],
+        cardSkills: ["OpenGL", "GLSL", "ImGui"],
         githubUrl: "https://github.com/Vakarian-S/2026_ECEngine",
         videoSrc: "https://www.youtube.com/embed/KTLeOqmhNn8?si=o-htLjwmPmdpzX4M",
     },
     {
         slug: "graphics-and-physics-collection",
-        title: "Graphics and Physics Collection",
-        cardBlurb: "A collection of C++ graphics and physics projects focused on OpenGL rendering pipelines and physics-based calculations such as collisions, movement, and rotation.",
+        title: "Graphics & Physics Collection",
+        cardBlurb: "C++ projects on OpenGL rendering and collision physics.",
         description:
             "This project is a collection of small projects made during my second semester at Humber, containing a mix of work from the Graphics and Physics classes. It mostly focuses on learning how to use the OpenGL API and its rendering pipeline to display graphics in C++ projects. For the physics portion, the work focuses on applying physics equations in code to calculate collisions, rotations, movement, and other related systems.",
         skills: ["C++", "OpenGL", "SDL2", "Physics", "Rendering", "Collision", "3D Graphics"],
+        cardSkills: ["OpenGL", "SDL2", "Physics"],
         githubUrl: "https://github.com/Vakarian-S/FirstYearGameProgramming",
         videoSrc: 'https://youtube.com/embed/BNyhRWVlTFI'
     },
     {
         slug: "midstone-team-project",
         title: "Midstone Team Project",
-        cardBlurb: "A collaborative C++ game project built with OpenGL and SDL, highlighting teamwork, system integration, and applied graphics and physics concept",
+        cardBlurb: "A collaborative C++ game with OpenGL, SDL3 and sprite animation.",
         description:
             "The midstone project highlights collaboration with other students to integrate multiple systems into a single game, using the knowledge gained from the graphics and physics classes. The end result was a C++ project that uses the OpenGL API and the SDL library to create a small 2D game based on collision physics. The main goal of this project is to demonstrate collaboration with other developers in the context of video game programming.",
         skills: ["C++", "OpenGL", "SDL3", "Physics", "Collisions", "Sprite Animations"],
+        cardSkills: ["SDL3", "Collisions", "Sprites"],
         githubUrl: "https://github.com/MattPiet/Mid-Stone",
         videoSrc: 'https://youtube.com/embed/QmRGF4kQKY0'
     },
@@ -102,3 +106,17 @@ export const Projects: Project[] = [
         videoSrc: 'https://youtube.com/embed/9E0s5IEM8tY'
     },
 ];
+
+export type Talk = {
+    title: string;
+    blurb: string;
+    href: string;
+    preview: string;
+};
+
+export const EcsTalk: Talk = {
+    title: "I taught a class on ECS",
+    blurb: "A deck I presented to my Game Engines 5 class. It shows why objects and pointers cause cache misses. Then it builds an ECS step by step: archetypes, systems and a command buffer.",
+    href: "/slides/ecs/index.html",
+    preview: "/slides/ecs-preview.webp",
+};

@@ -1,63 +1,37 @@
-import { Button, Container } from "@mui/material";
-import Image from "next/image";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
-import CornerFrame from "@/components/CornerFrame";
+import Embers from "@/components/Embers";
+import FramedPortrait from "@/components/FramedPortrait";
+import OrnateButton from "@/components/ui/OrnateButton";
+import Separator from "@/components/ui/Separator";
+import { EMAIL } from "@/lib/links";
 
 const heroContent = {
-    name: "Sebastian Villarroel",
     blurb: "I build game engines, rendering code and gameplay systems in C++.",
-    availability: "Available now.",
-    invitation: "Let's build something together.",
-    location: "Based in Ontario · Willing to relocate",
-    email: "sebastian.gvg94@gmail.com",
-    headshot: { src: "/headshot.png", alt: "Portrait of Sebastian Villarroel" },
+    availability: "Available now · Based in Ontario · Willing to relocate",
+    photo: { src: "/portrait/photo.webp", alt: "Sebastian Villarroel" },
 };
 
+// Phone: centred and stacked, portrait first, headline between two ornaments.
+// Desktop: text left, portrait right.
 export default function Hero() {
     return (
-        <section className="relative overflow-hidden">
-            <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-dot-grid-navy" />
-            <Container maxWidth="xl" className="relative py-16 md:py-24">
-                <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-12 lg:gap-16">
-                    <div className="flex flex-col gap-8 max-w-3xl md:flex-1">
-                        <h1 className="animate-fade-up motion-safe:animate-delay-0 text-4xl sm:text-5xl lg:text-6xl font-light text-brand-900 leading-[1.1]">
-                            {heroContent.blurb}
-                        </h1>
-                        <div className="animate-fade-up motion-safe:animate-delay-160 flex flex-wrap items-center gap-x-5 gap-y-3">
-                            <Button
-                                href={`mailto:${heroContent.email}`}
-                                variant="contained"
-                                startIcon={<MailOutlineIcon />}
-                                className="min-h-11"
-                            >
-                                Email me
-                            </Button>
-                            <p className="text-brand-900/80">
-                                <span className="font-medium text-brand-900">{heroContent.availability}</span>{" "}
-                                {heroContent.invitation}
-                            </p>
-                        </div>
-                    </div>
-                    <div className="group relative order-first md:order-last shrink-0 w-40 md:w-56 lg:w-72 m-2.5 lg:mr-16 animate-fade-up motion-safe:animate-delay-80">
-                        <CornerFrame tone="light">
-                            <div className="relative aspect-[4/5] overflow-hidden rounded bg-brand-100 shadow-2xl">
-                                <Image
-                                    src={heroContent.headshot.src}
-                                    alt={heroContent.headshot.alt}
-                                    fill
-                                    preload
-                                    sizes="(min-width: 1024px) 288px, (min-width: 768px) 224px, 160px"
-                                    className="object-cover"
-                                />
-                            </div>
-                        </CornerFrame>
-                        <div className="mt-5 flex flex-col gap-0.5">
-                            <p className="font-medium text-brand-900">{heroContent.name}</p>
-                            <p className="text-sm text-brand-900/70">{heroContent.location}</p>
-                        </div>
-                    </div>
+        <section className="relative mx-auto flex max-w-[1240px] flex-wrap items-center gap-6 px-6 pt-7 pb-28 text-center desk:gap-14 desk:pt-[72px] desk:text-left">
+            <Embers />
+
+            <div className="relative z-[1] flex min-w-0 flex-[999_1_540px] flex-col items-center gap-6 desk:items-stretch">
+                <Separator variant="ornament" className="desk:hidden" />
+                <h1 className="m-0 font-display text-[clamp(44px,5.4vw,76px)] leading-[1.02] font-extrabold text-text-heading [text-shadow:5px_5px_0_#000,6px_6px_0_rgba(0,0,0,0.6),10px_10px_18px_#000,0_0_30px_rgba(155,227,90,0.18)]">
+                    {heroContent.blurb}
+                </h1>
+                <Separator variant="ornament" className="desk:hidden" />
+                <div className="mt-3.5 flex flex-wrap justify-center gap-x-[18px] gap-y-[26px] desk:justify-start">
+                    <OrnateButton href={`mailto:${EMAIL}`} label="Email me" />
                 </div>
-            </Container>
+                <p className="m-0 text-[17px] text-text-small">{heroContent.availability}</p>
+            </div>
+
+            <div className="relative z-[1] order-first flex flex-[1_1_380px] justify-center desk:order-none">
+                <FramedPortrait src={heroContent.photo.src} alt={heroContent.photo.alt} />
+            </div>
         </section>
     );
 }

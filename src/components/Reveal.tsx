@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-// delayFromMd: apply the delay only at 900px and up (the MUI md breakpoint),
-// where the cards sit side by side. When stacked, each card enters alone.
-type RevealProps = { children: ReactNode; delay?: number; delayFromMd?: boolean; className?: string };
+// rise: fade in and move up 14 px (cards, section titles).
+// draw: grow from the centre (separators).
+type RevealProps = { children: ReactNode; delay?: number; variant?: "rise" | "draw"; className?: string };
 
-export default function Reveal({ children, delay = 0, delayFromMd = false, className = "" }: RevealProps) {
+// Animates once, when the element first scrolls into view.
+export default function Reveal({ children, delay = 0, variant = "rise", className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,14 +19,18 @@ export default function Reveal({ children, delay = 0, delayFromMd = false, class
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.15 },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className}`} style={{ [delayFromMd ? "--reveal-delay-md" : "--reveal-delay"]: `${delay}ms` } as CSSProperties}>
+    <div
+      ref={ref}
+      className={`${variant === "draw" ? "reveal-draw" : "reveal"} ${className}`}
+      style={delay ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined}
+    >
       {children}
     </div>
   );

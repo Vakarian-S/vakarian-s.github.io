@@ -1,0 +1,63 @@
+/* Layers of the framed portrait, back to front. Values come from the reference page. */
+
+/* Violet backlight */
+.glow {
+  position: absolute;
+  inset: 8% -12% 4%;
+  background: radial-gradient(ellipse at 50% 45%, rgba(138, 99, 201, 0.28), transparent 65%);
+}
+
+/* The arched window: clips the photo to the frame's opening */
+.slot {
+  position: absolute;
+  inset: 0;
+  background: #1c2127;
+  -webkit-mask: url("/portrait/window.png") 0 0 / 100% 100% no-repeat;
+  mask: url("/portrait/window.png") 0 0 / 100% 100% no-repeat;
+}
+
+/* The photo covers the window's bounding box */
+.photo {
+  position: absolute;
+  left: 7.6%;
+  top: 9.68%;
+  width: 84.94%;
+  height: 84.16%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* Inner shadow over the photo: dark at the top, bottom and sides */
+.ao {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: url("/portrait/window.png") 0 0 / 100% 100% no-repeat;
+  mask: url("/portrait/window.png") 0 0 / 100% 100% no-repeat;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.62), transparent 16%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.55), transparent 11%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.5));
+}
+
+/* The colour grade, the old .shade gradients and both drop shadows are baked into frame.webp.
+   frame-original.webp is the plain copy. The image has 166 px of shadow room on top, 222 px on each
+   side and 278 px below (in its own 1181x1353 pixels), so it hangs past the 737x909 frame box. */
+.frame {
+  position: absolute;
+  left: calc(-222 / 737 * 100%);
+  top: calc(-166 / 909 * 100%);
+  width: calc(1181 / 737 * 100%);
+  height: calc(1353 / 909 * 100%);
+  max-width: none;
+  pointer-events: none;
+}
+
+/* The gem sits in the frame's empty socket */
+.gem {
+  position: absolute;
+  left: 45.86%;
+  top: 2.64%;
+  width: 8.41%;
+  height: 8.8%;
+}

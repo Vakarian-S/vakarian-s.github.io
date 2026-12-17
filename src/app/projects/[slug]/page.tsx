@@ -1,189 +1,112 @@
-﻿import * as React from "react";
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-    Box,
-    Breadcrumbs,
-    Button,
-    Chip,
-    Container,
-    Divider,
-    Stack,
-    Typography,
-} from "@mui/material";
-import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import type { ReactNode } from "react";
 import { Projects } from "@/data/projects";
 import { getProjectDiagram } from "@/components/ProjectDiagram";
+import VideoFacade from "@/components/VideoFacade";
+import Callout from "@/components/ui/Callout";
+import GrimButton from "@/components/ui/GrimButton";
+import OrnateButton from "@/components/ui/OrnateButton";
+import Separator from "@/components/ui/Separator";
+import Tags from "@/components/ui/Tags";
+import VideoFrame from "@/components/ui/VideoFrame";
+import { EMAIL } from "@/lib/links";
 
 type PageProps = {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 };
 
+function Section({ title, children }: { title: string; children: ReactNode }) {
+    return (
+        <section className="flex flex-col gap-4">
+            <h2 className="m-0 font-display text-[34px] leading-[1.05] font-extrabold text-text-heading">{title}</h2>
+            {children}
+        </section>
+    );
+}
+
+const crumbLink = "text-bronze-light no-underline hover:text-green";
+
+// Title and callout at the top inside the big frame, a large video, then sections between bronze separators.
+// The ornate "Email me" button closes the page; it is the page's only ornate button.
 export default async function ProjectDetailPage(props: PageProps) {
-    const params = await props.params;
-    const project = Projects.find((item) => item.slug === params?.slug);
+    const { slug } = await props.params;
+    const project = Projects.find((item) => item.slug === slug);
     if (!project) notFound();
 
     const diagram = getProjectDiagram(project.slug);
+    const paragraphs = project.description.split(/\n\s*\n/);
 
     return (
-        <Box minHeight="100vh" py={{ xs: 3, md: 5 }}>
-            <Container maxWidth="md">
-                <Stack spacing={{ xs: 2, md: 3 }}>
-                    <Breadcrumbs aria-label="breadcrumb">
-                        <Link href="/" style={{ textDecoration: "none" }}>
-                            Home
-                        </Link>
-                        <Link href="/projects" style={{ textDecoration: "none" }}>
-                            Projects
-                        </Link>
-                        <Typography color="text.primary">{project.title}</Typography>
-                    </Breadcrumbs>
+        <div className="pt-12 desk:pt-[72px]">
+            <div className="big-frame">
+                <div aria-hidden="true" className="frame-line" />
 
-                    <Stack
-                        direction={{ xs: "column", sm: "row" }}
-                        spacing={1.5}
-                        useFlexGap
-                    >
-                        <Link href="/projects" style={{ width: "100%", textDecoration: "none" }}>
-                            <Button variant="outlined" fullWidth>
-                                Back to Projects
-                            </Button>
-                        </Link>
-
-                        <Button
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            variant="contained"
-                            startIcon={<GitHubIcon />}
-                            fullWidth
-                        >
-                            View on GitHub
-                        </Button>
-                    </Stack>
-
-                    {project.highlight ? (
-                        <aside
-                            aria-label="Project highlight"
-                            className="flex items-center gap-4 rounded-xl border border-gold-600/30 bg-gold-600/10 p-4 md:p-5"
-                        >
-                            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-gold-600 text-white">
-                                <EmojiEventsOutlinedIcon aria-hidden="true" />
-                            </span>
-                            <div className="flex flex-col gap-0.5">
-                                <span className="uppercase text-xs font-medium tracking-[0.08333em] text-brand-900/70">
-                                    Highlight
-                                </span>
-                                <span className="text-base md:text-lg font-medium text-brand-900">
-                                    {project.highlight}
-                                </span>
-                            </div>
-                        </aside>
-                    ) : null}
-
-                    {project.status ? (
-                        <aside
-                            aria-label="Project status"
-                            className="flex items-center gap-4 rounded-xl border border-gold-600/30 bg-gold-600/10 p-4 md:p-5"
-                        >
-                            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-gold-600 text-white">
-                                <SettingsOutlinedIcon aria-hidden="true" />
-                            </span>
-                            <div className="flex flex-col gap-0.5">
-                                <span className="uppercase text-xs font-medium tracking-[0.08333em] text-brand-900/70">
-                                    Status
-                                </span>
-                                <span className="text-base md:text-lg font-medium text-brand-900">
-                                    {project.status}
-                                </span>
-                            </div>
-                        </aside>
-                    ) : null}
+                <article className="mx-auto flex max-w-[960px] flex-col gap-10 px-4 pb-20 desk:px-6">
+                    <header className="flex flex-col gap-5">
+                        <nav aria-label="Breadcrumb" className="text-sm font-semibold tracking-[0.08em] text-text-small">
+                            <Link href="/" className={crumbLink}>Home</Link>
+                            <span aria-hidden="true" className="mx-2">/</span>
+                            <Link href="/projects" className={crumbLink}>Projects</Link>
+                            <span aria-hidden="true" className="mx-2">/</span>
+                            <span aria-current="page">{project.title}</span>
+                        </nav>
+                        <h1 className="m-0 font-display text-[clamp(40px,5vw,64px)] leading-[1.02] font-extrabold text-text-heading">
+                            {project.title}
+                        </h1>
+                        {project.status ? <Callout text={project.status} tone="status" /> : null}
+                        {project.highlight ? <Callout text={project.highlight} tone="award" /> : null}
+                        <div className="flex flex-wrap gap-x-5 gap-y-3.5">
+                            <GrimButton href={project.githubUrl} small external>View on GitHub</GrimButton>
+                            {project.externalLink ? (
+                                <GrimButton href={project.externalLink.url} small external>{project.externalLink.label}</GrimButton>
+                            ) : null}
+                            <GrimButton href="/projects" small>Back to Projects</GrimButton>
+                        </div>
+                    </header>
 
                     {project.videoSrc ? (
-                        <Box
-                            sx={{
-                                borderRadius: 3,
-                                overflow: "hidden",
-                                border: "1px solid",
-                                borderColor: "divider",
-                                bgcolor: "grey.100",
-                            }}
-                        >
-                            <Box
-                                component="iframe"
-                                src={project.videoSrc}
-                                sx={{
-                                    display: "block",
-                                    width: "100%",
-                                    height: { xs: 220, sm: 320, md: 380 },
-                                    objectFit: "cover",
-                                }}
-                            />
-                        </Box>
+                        <div className="panel">
+                            <VideoFrame>
+                                <VideoFacade videoSrc={project.videoSrc} poster={project.poster} title={project.title} />
+                            </VideoFrame>
+                        </div>
                     ) : null}
 
-                    <Divider />
+                    <Separator />
 
-                    <Stack spacing={1.5}>
-                        <Typography variant="h5" color="primary.dark">
-                            Overview
-                        </Typography>
-                        <Typography color="text.secondary" sx={{ fontSize: { xs: "1rem", md: "1.05rem" } }}>
-                            {project.description}
-                        </Typography>
-                    </Stack>
+                    <Section title="Overview">
+                        {paragraphs.map((paragraph) => (
+                            <p key={paragraph.slice(0, 40)} className="m-0 max-w-[70ch] text-lg leading-[1.6] text-text-muted">
+                                {paragraph}
+                            </p>
+                        ))}
+                    </Section>
 
                     {diagram ? (
                         <>
-                            <Divider />
-
-                            <Stack spacing={1.5}>
-                                <Typography variant="h5" color="primary.dark">
-                                    Architecture
-                                </Typography>
-                                <Typography color="text.secondary">{diagram.caption}</Typography>
-                                <Box
-                                    sx={{
-                                        borderRadius: 3,
-                                        border: "1px solid",
-                                        borderColor: "divider",
-                                        bgcolor: "background.paper",
-                                        p: { xs: 2, md: 3 },
-                                        overflowX: "auto",
-                                    }}
-                                >
-                                    {diagram.render()}
-                                </Box>
-                            </Stack>
+                            <Separator />
+                            <Section title="Architecture">
+                                <p className="m-0 text-lg text-text-muted">{diagram.caption}</p>
+                                <div className="panel overflow-x-auto p-4 desk:p-6">{diagram.render()}</div>
+                            </Section>
                         </>
                     ) : null}
 
-                    <Divider />
+                    <Separator />
 
-                    <Stack spacing={1.5}>
-                        <Typography variant="h5" color="primary.dark">
-                            Skills Highlighted
-                        </Typography>
+                    <Section title="Skills Highlighted">
+                        <Tags items={project.skills} />
+                    </Section>
 
-                        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-                            {project.skills.map((skill, index) => (
-                                <Chip
-                                    key={`${skill}-${index}`}
-                                    label={skill}
-                                    size="small"
-                                    color={index === 0 ? "secondary" : "primary"}
-                                    variant={index === 0 ? "filled" : "outlined"}
-                                />
-                            ))}
-                        </Stack>
-                    </Stack>
-                </Stack>
-            </Container>
-        </Box>
+                    <Separator />
+
+                    <div className="flex justify-center py-4">
+                        <OrnateButton href={`mailto:${EMAIL}`} label="Email me" />
+                    </div>
+                </article>
+            </div>
+        </div>
     );
 }
 
